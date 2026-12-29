@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Knight Keys</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23d8412f'/%3E%3Cpath d='M4 3h8v8H4z' fill='%23dfe8ec'/%3E%3Cpath d='M7 6h5v1H7zM7 8h5v1H7z' fill='%2314232b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="title" class="screen">
+  <canvas id="poster" aria-hidden="true"></canvas>
+  <section class="signin">
+    <h1 class="sr">Knight Keys</h1>
+    <p id="tagline">Zombies are marching on the castle. Your sword is your keyboard.</p>
+    <div id="heroes"></div>
+    <form id="newhero" autocomplete="off">
+      <label for="heroname">New knight's name</label>
+      <div class="row"><input id="heroname" maxlength="14" spellcheck="false" placeholder="Sir Types-a-Lot"><button class="go">Start quest</button></div>
+    </form>
+    <p class="touch">You'll need a real keyboard to play this one.</p>
+  </section>
+</main>
+
+<main id="map" class="screen" hidden>
+  <header class="bar"><h1 id="who"></h1><p id="purse"></p>
+    <nav><button data-to="shop">Armory</button><button data-to="stats">Progress</button><button id="signout">Switch knight</button></nav></header>
+  <div id="realms"></div>
+  <footer class="bar foot">
+    <button id="endless"></button>
+    <label for="pace">Zombie speed <select id="pace"><option value="1.5">Chill</option><option value="1">Normal</option><option value="0.75">Fierce</option></select></label>
+    <label for="sound"><input type="checkbox" id="sound"> Sound</label>
+  </footer>
+</main>
+
+<main id="game" class="screen" hidden>
+  <div id="stage"><canvas id="field"></canvas>
+    <div id="hud"><span id="hearts" aria-label="Hearts"></span><span id="lvl"></span><span id="combo"></span><button id="pause">Pause (Esc)</button></div>
+    <div id="banner" role="status"></div></div>
+  <div id="deck"><div class="hand" id="lh"></div><div id="kb"></div><div class="hand" id="rh"></div><p id="tip" aria-live="off"></p></div>
+</main>
+
+<main id="shop" class="screen page" hidden>
+  <header class="bar"><h1>Armory</h1><p id="purse2"></p><nav><button data-to="map">Back to map</button></nav></header>
+  <div id="goods"></div>
+</main>
+
+<main id="stats" class="screen page" hidden>
+  <header class="bar"><h1>Progress</h1><p></p><nav><button data-to="map">Back to map</button></nav></header>
+  <div id="report"></div>
+</main>
+
+<dialog id="dlg"><div id="dlgbody"></div></dialog>
+<script src="lessons.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
