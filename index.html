@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Knight Keys</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23d8412f'/%3E%3Cpath d='M4 3h8v8H4z' fill='%23dfe8ec'/%3E%3Cpath d='M7 6h5v1H7zM7 8h5v1H7z' fill='%2314232b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main id="title" class="screen">
@@ -26,9 +26,10 @@
 <main id="map" class="screen" hidden>
   <header class="bar"><h1 id="who"></h1><p id="purse"></p>
     <nav><button data-to="shop">Armory</button><button data-to="stats">Progress</button><button id="signout">Switch knight</button></nav></header>
+  <div id="worlds" role="group" aria-label="Choose a world"></div>
   <div id="realms"></div>
   <footer class="bar foot">
-    <button id="endless"></button>
+    <button id="endless"></button><button id="storm"></button>
     <label for="pace">Zombie speed <select id="pace"><option value="1.5">Chill</option><option value="1">Normal</option><option value="0.75">Fierce</option></select></label>
     <label for="sound"><input type="checkbox" id="sound"> Sound</label>
   </footer>
@@ -52,8 +53,9 @@
 </main>
 
 <dialog id="dlg"><div id="dlgbody"></div></dialog>
-<script src="lessons.js"></script>
-<script src="art.js"></script>
-<script src="game.js"></script>
+<script src="lessons.js?v=2"></script>
+<script src="art.js?v=2"></script>
+<script src="space.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>

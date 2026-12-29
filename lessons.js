@@ -13,8 +13,27 @@ const LEVELS = [
   {name:'Lava Bridge',   keys:'vmbn',  boss:'Burpin Vern',      say:'seven brave men built a moving bridge'},
   {name:'Dragon Stairs', keys:'cxz,.', boss:'Count Crunch',     say:'quick, fix the crazy maze box. run, cat, run.'},
   {name:'The Zombie King',keys:'',caps:true,boss:'The Zombie King',say:'The Zombie King fell. Long live the Brave Knight.'},
+  // Space! Level 13 is the flight. After it, the alien world teaches numbers and punctuation.
+  {name:'Blast Off',keys:'',flight:true,teach:'Blast the meteorites!',boss:'The giant meteorite'},
+  {name:'Slime Landing', keys:'12345', boss:'Captain Countdown', say:'5 slimy aliens ate 432 worms 1 by 1', pool:()=>numberText('12345')},
+  {name:'Mushroom Maze', keys:'67890', boss:'Slimeball Sam',     say:'9 robots beat 80 aliens in 67 seconds', pool:()=>numberText('67890')},
+  {name:'Puzzle Pond',   keys:"'?",    boss:'Professor Huh',     say:"Who's there? I can't see you. Aren't you lost?",
+   pool:["don't","can't","won't","it's","let's","we're","you're","he's","she's","isn't","that's","what's","who's","I'm","who?","why?","what?","when?","where?","how?","really?","huh?","lost?","ready?"]},
+  {name:'Robot Gate',    keys:'!-',    boss:'Boombot',           say:'Zip-zap! Ka-boom! Ready for blast-off!',
+   pool:['zap!','boom!','pow!','run!','go!','yes!','wow!','duck!','yikes!','zig-zag','x-ray','t-rex','yo-yo','tip-top','high-five','blast-off','ka-boom!','uh-oh!','hip-hop','beep-beep']},
+  {name:'Laser Street',  keys:'',teach:'Mix it all together',drill:['Zap','4','bots!'],boss:'Laser Larry',say:"Don't panic! We've got 25 lasers, right?",
+   pool:['Zap 4 bots!','Is it 9?',"It's huge!",'Run, cat!','Who, me?',"Don't blink!",'Beep-boop!','5 more!','Got 1!','Why me?',"I'm ready!",'Duck!','Oh no!','Look up!','Hi, robot.','10 aliens?']},
+  {name:'The Alien Emperor',keys:'',teach:'Whole sentences',drill:['Ready?','Set.','Go!'],boss:'The Alien Emperor',say:"You win, brave knight! All 19 levels are done. Isn't that great?",
+   pool:["We can't lose now!",'Is that a UFO?','Zap all 12 robots!','Hold on, cat!',"It's a trap!",'Fire the lasers!','They want pizza.','Aliens love tacos!','Who took my ship?','3, 2, 1, go!',"Don't feed the slime.",'That was a close one!','Look out, zig-zag!','Space is so big.']},
 ];
-const REALMS = ['Green Meadow','Spooky Forest','Frost Peaks','Volcano Keep'];
+const REALMS = ['Green Meadow','Spooky Forest','Frost Peaks','Volcano Keep','Slime Jungle','Robot City'];
+const FLIGHT = 12, realmOf = n => n<FLIGHT ? Math.floor(n/3) : 4+Math.floor((n-FLIGHT-1)/3);
+function numberText(d){
+  const n=()=>pick([...d]);
+  if(Math.random()<.55) return n()+(Math.random()<.7?n():'')+(Math.random()<.3?n():'');
+  let a=n(); if(a==='1'||a==='0') a=d.includes('8')?'8':'2';
+  return a+' '+pick(['bats','cats','bots','moons','stars','aliens','slugs','ships','lasers','worms']);
+}
 
 const WORDS = `ask dad sad lad fall all add salad flask falls asks dads lads alas
 gas half hall flash glass dash hash glad flag shall lash slash gala had has haha flags halls gash
@@ -29,6 +48,11 @@ cat cats castle catch crazy creek crown crypt chicken cookie cactus coin code ma
 const FINGER = {};
 ['qaz','wsx','edc','rfvtgb',' ','yhnujm','ik,','ol.',"p;/'"].forEach((ks,i)=>[...ks].forEach(k=>FINGER[k]=i));
 const FNAME = ['left pinky','left ring finger','left middle finger','left pointer finger','thumb','right pointer finger','right middle finger','right ring finger','right pinky'];
+'1 2 3 45 . 67 8 9 0-'.split(' ').forEach((ks,i)=>[...ks].forEach(k=>{if(k!=='.')FINGER[k]=i;}));
+// Keys typed with Shift that aren't letters, and the key they live on.
+const SHIFTED = {'!':'1','?':'/'};
+const base = ch => SHIFTED[ch] || ch.toLowerCase();
+const NUMROW = '1234567890-';
 const ROWS = ['qwertyuiop',"asdfghjkl;'",'zxcvbnm,./'];
 
 const keysUpTo = n => LEVELS.slice(0,n+1).map(l=>l.keys).join('')+' ';
@@ -37,6 +61,7 @@ const pick = a => a[Math.floor(Math.random()*a.length)];
 
 function drill(level){
   const l=LEVELS[level];
+  if(l.drill) return [...l.drill];
   if(l.caps) return ['Sun','Moon','King','Knight'];
   const out=[],k=[...l.keys];
   for(let i=0;i<k.length;i+=2){const a=k[i],b=k[i+1]; out.push(a+a); if(b) out.push(b+b,a+b,b+a);}
@@ -52,6 +77,11 @@ function pattern(keys,fresh,len){
 }
 function makeText(level,long,trouble){
   const l=LEVELS[level],keys=keysUpTo(level);
+  if(l.pool){
+    if(typeof l.pool==='function') return l.pool();
+    const pool=level<17?l.pool.filter(t=>long||t.length<7):l.pool;
+    return pick(pool);
+  }
   if(level<3) return pattern(keys,l.keys,long?3:2);
   const max=long?(level<6?6:11):4;
   const pool=WORDS.filter(w=>w.length<=max&&canType(w,keys));
